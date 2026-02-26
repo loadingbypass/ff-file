@@ -1,0 +1,253 @@
+:root {
+    --primary: #ffbd00; /* FF Yellow */
+    --secondary: #ff5400; /* FF Orange */
+    --dark-bg: #121212;
+    --card-bg: rgba(25, 25, 25, 0.85);
+    --text-light: #e0e0e0;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Battle Royale Background Vibe */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* High quality generic gaming/battle background */
+    background: radial-gradient(circle at center, rgba(255, 84, 0, 0.15) 0%, rgba(18, 18, 18, 1) 70%), 
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    opacity: 0.6;
+    z-index: -2;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    background: rgba(18, 18, 18, 0.6);
+    border: 1px solid rgba(255, 189, 0, 0.2);
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 84, 0, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    margin: 40px 0;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-family: 'Teko', sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 189, 0, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 189, 0, 0.3);
+}
+
+h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    text-shadow: 0px 4px 10px rgba(255, 84, 0, 0.4);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 0.95rem;
+    color: #a0a0a0;
+}
+
+.files-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.file-option {
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.file-option input[type="radio"] {
+    display: none;
+}
+
+.file-card {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.file-card:hover {
+    background: rgba(40, 40, 40, 0.9);
+}
+
+.file-icon {
+    font-size: 24px;
+    color: #888;
+    margin-right: 15px;
+    transition: all 0.3s;
+}
+
+.file-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.file-name {
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 4px;
+    outline: none;
+    border-bottom: 1px dashed transparent;
+    transition: all 0.3s;
+    width: 100%;
+    text-align: left;
+}
+
+.file-name:focus, .file-name:hover {
+    border-bottom: 1px dashed var(--primary);
+}
+
+.file-size {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Selected state styling */
+.file-option input[type="radio"]:checked + .file-card {
+    border-color: var(--primary);
+    background: rgba(255, 189, 0, 0.05);
+    box-shadow: 0 0 15px rgba(255, 189, 0, 0.1);
+}
+
+.file-option input[type="radio"]:checked + .file-card .file-icon {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(255, 189, 0, 0.5);
+}
+
+.download-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+    font-family: 'Teko', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--secondary), #d93d00);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 84, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-25deg);
+    transition: all 0.5s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 84, 0, 0.6);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.download-btn:hover::before {
+    left: 200%;
+}
+
+.download-btn:active {
+    transform: translateY(1px);
+}
+
+.warning-text {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.4;
+    text-align: left;
+    background: rgba(255, 84, 0, 0.05);
+    padding: 10px;
+    border-left: 3px solid var(--secondary);
+    border-radius: 4px;
+}
+.warning-text i {
+    color: var(--secondary);
+    margin-right: 5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    h1 { font-size: 3rem; }
+    .container { padding: 25px 15px; width: 95%; }
+}
